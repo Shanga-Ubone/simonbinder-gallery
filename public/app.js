@@ -15,7 +15,7 @@ function renderGallery(tab) {
 
   gallery.innerHTML = files.map((file, i) => `
     <div class="gallery-item" data-index="${i}" data-tab="${tab}">
-      <img src="images/${folder}/${encodeURIComponent(file)}" alt="" loading="lazy">
+      <img src="images/thumbs/${folder}/${encodeURIComponent(file)}" alt="" loading="lazy">
     </div>
   `).join('');
 
