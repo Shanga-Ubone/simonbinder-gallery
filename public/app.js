@@ -20,14 +20,30 @@ function renderTabs() {
   });
 }
 
+let lastCols = null;
+
+function getColumnCount(gallery) {
+  const value = getComputedStyle(gallery).getPropertyValue('--cols');
+  return parseInt(value, 10) || 1;
+}
+
 function renderGallery(tab) {
   const gallery = document.getElementById('gallery');
   const files = GALLERY_DATA.images[tab] || [];
+  const cols = getColumnCount(gallery);
+  lastCols = cols;
 
-  gallery.innerHTML = files.map((file, i) => `
-    <div class="gallery-item" data-index="${i}" data-tab="${tab}">
-      <img src="images/thumbs/${tab}/${encodeURIComponent(file)}" alt="" loading="lazy">
-    </div>
+  const columns = Array.from({ length: cols }, () => []);
+  files.forEach((file, i) => {
+    columns[i % cols].push(`
+      <div class="gallery-item" data-index="${i}" data-tab="${tab}">
+        <img src="images/thumbs/${tab}/${encodeURIComponent(file)}" alt="" loading="lazy">
+      </div>
+    `);
+  });
+
+  gallery.innerHTML = columns.map(col => `
+    <div class="gallery-column">${col.join('')}</div>
   `).join('');
 
   gallery.querySelectorAll('.gallery-item').forEach(item => {
@@ -80,6 +96,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeLightbox();
   if (e.key === 'ArrowLeft') navigate(-1);
   if (e.key === 'ArrowRight') navigate(1);
+});
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const gallery = document.getElementById('gallery');
+    if (!currentTab || getColumnCount(gallery) === lastCols) return;
+    renderGallery(currentTab);
+  }, 150);
 });
 
 async function init() {

@@ -37,14 +37,12 @@
 }
 
 .admin-gallery {
-  columns: initial;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   gap: var(--gap);
 }
 
 .admin-gallery .gallery-item {
-  margin-bottom: 0;
   cursor: grab;
   border: 2px solid transparent;
 }
