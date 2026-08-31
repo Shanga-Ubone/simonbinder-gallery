@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Reorder Photos — Simon Binder</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <div class="site-title">Simon Binder</div>
+    <div class="header-right">
+      <nav class="tabs" id="admin-tabs"></nav>
+      <a href="index.html" class="admin-link" title="Back to gallery">&#x2190;</a>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <p class="admin-hint">Drag photos to reorder, then save. Changes apply to the live gallery.</p>
+    <div class="admin-status" id="admin-status"></div>
+    <button id="save-btn" class="save-btn" disabled>Save order</button>
+    <div id="admin-gallery" class="gallery admin-gallery"></div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

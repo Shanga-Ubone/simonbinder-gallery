@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const THUMB_WIDTH = 800;
-const FOLDERS = ['portfolio', 'commercial'];
+const FOLDERS = ['portfolio', 'commercial', 'trotover'];
 
 async function generateThumbnails() {
   for (const folder of FOLDERS) {

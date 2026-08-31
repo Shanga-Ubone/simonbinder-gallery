@@ -1,0 +1,70 @@
+.admin-main {
+  padding: 20px var(--gap);
+}
+
+.admin-hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.admin-status {
+  font-size: 0.85rem;
+  min-height: 1.2em;
+  margin-bottom: 12px;
+}
+
+.admin-status.error { color: #d46a6a; }
+.admin-status.success { color: #6ad48f; }
+
+.save-btn {
+  background: var(--accent);
+  color: #111;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 22px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.save-btn:disabled {
+  background: #333;
+  color: var(--text-dim);
+  cursor: default;
+}
+
+.admin-gallery {
+  columns: initial;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--gap);
+}
+
+.admin-gallery .gallery-item {
+  margin-bottom: 0;
+  cursor: grab;
+  border: 2px solid transparent;
+}
+
+.admin-gallery .gallery-item.dragging {
+  opacity: 0.4;
+}
+
+.admin-gallery .gallery-item.drag-over {
+  border-color: var(--accent);
+}
+
+.admin-gallery .gallery-item .order-badge {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  background: rgba(0,0,0,0.7);
+  color: var(--text);
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  line-height: 1.4;
+  pointer-events: none;
+}
